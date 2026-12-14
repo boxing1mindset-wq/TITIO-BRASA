@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0d0d0f">
+  <meta name="description" content="Tito Brasa: pollos y parrillas con verdadero sabor a leña y brasa. 12 horas de salmuera y 24 horas de aderezo. Pide por WhatsApp en Huancayo.">
+  <title>Tito Brasa | Pollos y Parrillas en Huancayo</title>
+  <style>
+    :root {
+      --coal: #0d0d0f;
+      --ash: #181617;
+      --ash-2: #211d1b;
+      --border: #2e2927;
+      --fire: #d9381e;
+      --gold: #e5a93c;
+      --cream: #f6efe5;
+      --muted: #b8aca0;
+      --green: #64c78a;
+      --red: #ef6a61;
+      --serif: Georgia, "Palatino Linotype", Palatino, serif;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --max: 1160px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--coal); color: var(--cream);
+      font-family: var(--sans); line-height: 1.6; overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    .wrap { width: min(var(--max), calc(100% - 40px)); margin-inline: auto; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px; color: var(--gold);
+      font-size: .72rem; font-weight: 800; letter-spacing: .2em; text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 25px; height: 1px; background: var(--gold); }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, .serif { font-family: var(--serif); font-weight: 500; letter-spacing: -.035em; }
+    h1 { font-size: clamp(3rem, 8vw, 6.5rem); line-height: .98; max-width: 800px; margin: 22px 0; }
+    h1 em { color: var(--gold); font-style: italic; }
+    h2 { font-size: clamp(2.3rem, 5vw, 4rem); line-height: 1.05; margin: 12px 0 16px; }
+    .muted { color: var(--muted); }
+    .topbar {
+      position: absolute; inset: 0 0 auto; z-index: 5; border-bottom: 1px solid #ffffff14;
+      background: linear-gradient(#090909b8, transparent);
+    }
+    .nav { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 900; letter-spacing: .04em; }
+    .brand-mark {
+      width: 43px; height: 43px; display: grid; place-items: center; border: 1px solid #e5a93c88;
+      color: var(--gold); border-radius: 50%; font-family: var(--serif); font-size: 1.3rem;
+      box-shadow: inset 0 0 18px #e5a93c18;
+    }
+    .brand small { display: block; color: var(--muted); font-size: .62rem; letter-spacing: .22em; font-weight: 600; }
+    .nav-links { display: flex; gap: 28px; align-items: center; font-size: .86rem; color: #e6ddd3; }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta, .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      border: 1px solid transparent; border-radius: 4px; padding: 14px 21px;
+      font-weight: 850; font-size: .82rem; letter-spacing: .04em; cursor: pointer; transition: .25s ease;
+    }
+    .nav-cta, .btn-primary { background: var(--fire); color: white; box-shadow: 0 9px 28px #d9381e35; }
+    .nav-cta:hover, .btn-primary:hover { background: #f04b2e; transform: translateY(-2px); box-shadow: 0 13px 34px #d9381e55; }
+    .btn-outline { border-color: #76685b; color: var(--cream); background: #ffffff08; }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+    .hero {
+      min-height: 760px; position: relative; display: flex; align-items: center; isolation: isolate;
+      padding: 150px 0 100px; overflow: hidden;
+      background:
+        linear-gradient(90deg, #0d0d0f 0%, #0d0d0fef 35%, #0d0d0f85 68%, #0d0d0f5c 100%),
+        radial-gradient(ellipse at 76% 48%, #a23a1c55 0%, transparent 45%),
+        linear-gradient(135deg, #2a201b, #111 65%);
+    }
+    .hero::after {
+      content: ""; position: absolute; z-index: -1; right: -4%; top: 15%; width: min(58vw, 720px);
+      aspect-ratio: 1; border-radius: 50%; border: 1px solid #e5a93c35;
+      box-shadow: 0 0 0 22px #e5a93c08, 0 0 0 65px #e5a93c06, inset 0 0 100px #d9381e22;
+      background: radial-gradient(circle at 50% 50%, #d47a2d27, #24140e40 55%, transparent 70%);
+    }
+    .hero-art {
+      position: absolute; z-index: -1; right: 1%; top: 17%; width: min(54vw, 650px); aspect-ratio: 1;
+      display: grid; place-items: center; opacity: .9;
+    }
+    .ember-ring { position: absolute; inset: 9%; border-radius: 50%; border: 1px dashed #e5a93c55; animation: rotate 55s linear infinite; }
+    .plate {
+      width: 78%; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center;
+      background: radial-gradient(circle, #38302a 0 47%, #c9bba8 48% 50%, #827567 51% 53%, #26211e 54% 58%, #0a0909 59%);
+      box-shadow: 0 30px 80px #000b, 0 0 60px #d9381e20;
+      transform: rotate(-12deg);
+    }
+    .plate-inner {
+      width: 68%; aspect-ratio: 1; border-radius: 50%;
+      background:
+        radial-gradient(ellipse at 30% 32%, #f4a34d 0 4%, transparent 5%),
+        radial-gradient(ellipse at 68% 62%, #b33d19 0 12%, transparent 13%),
+        radial-gradient(ellipse at 43% 65%, #e6a04c 0 11%, transparent 12%),
+        radial-gradient(ellipse at 60% 35%, #6f2d17 0 13%, transparent 14%),
+        repeating-linear-gradient(35deg, transparent 0 9px, #31140c 10px 13px, transparent 14px 21px),
+        radial-gradient(circle at 50% 50%, #b85a25, #54200f 70%);
+      box-shadow: inset 0 0 35px #160804, 0 0 22px #e5a93c33;
+      position: relative;
+    }
+    .plate-inner::before, .plate-inner::after { content: ""; position: absolute; border-radius: 50%; background: #6e9a46; filter: blur(1px); }
+    .plate-inner::before { width: 22%; height: 12%; top: 18%; left: 15%; transform: rotate(30deg); }
+    .plate-inner::after { width: 18%; height: 10%; right: 15%; bottom: 19%; transform: rotate(-25deg); }
+    @keyframes rotate { to { transform: rotate(360deg); } }
+    .hero-copy { position: relative; z-index: 1; max-width: 720px; }
+    .hero-copy > p { max-width: 590px; color: #d2c7bb; font-size: clamp(1rem, 1.7vw, 1.15rem); }
+    .proof-pill {
+      display: inline-flex; align-items: center; gap: 12px; margin: 8px 0 25px; padding: 11px 16px;
+      border: 1px solid #e5a93c77; background: #18120dcc; color: var(--gold); border-radius: 3px;
+      font-size: .78rem; font-weight: 900; letter-spacing: .09em; text-transform: uppercase;
+    }
+    .proof-pill span { color: #fff; font-weight: 500; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .service-note { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 30px; color: #d7cabe; font-size: .82rem; }
+    .service-note span { display: inline-flex; align-items: center; gap: 8px; }
+    .service-note b { color: var(--gold); }
+    .scroll-cue { margin-top: 48px; color: #968a7d; font-size: .68rem; letter-spacing: .18em; text-transform: uppercase; }
+    .scroll-cue::after { content: " ↓"; color: var(--gold); font-size: 1rem; }
+    section { padding: 104px 0; }
+    .section-head { max-width: 700px; margin-bottom: 42px; }
+    .section-head p { color: var(--muted); max-width: 570px; }
+    .menu-section { background: linear-gradient(180deg, #151313, #0d0d0f); }
+    .menu-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .dish {
+      position: relative; display: flex; flex-direction: column; min-height: 440px; overflow: hidden;
+      background: linear-gradient(145deg, #211d1b, #141212); border: 1px solid var(--border);
+      padding: 25px 22px 22px; transition: transform .3s, border-color .3s, box-shadow .3s;
+    }
+    .dish::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: linear-gradient(90deg, var(--fire), var(--gold)); opacity: .65; }
+    .dish:hover { transform: translateY(-8px); border-color: #bd843b; box-shadow: 0 18px 45px #0008, 0 0 24px #e5a93c14; }
+    .dish-visual { height: 130px; display: grid; place-items: center; margin: -5px -5px 17px; position: relative; overflow: hidden; background: radial-gradient(circle, #8b381e44, transparent 65%); }
+    .dish-visual::before { content: ""; width: 112px; height: 112px; border-radius: 50%; border: 7px solid #b7a995; box-shadow: 0 0 0 5px #3c332d, 0 12px 22px #0009; background: radial-gradient(circle at 35% 30%, #f2a14d, #9b3c1b 58%, #4b1d10); }
+    .dish-visual::after { position: absolute; font-size: 2.6rem; filter: drop-shadow(0 4px 3px #0009); }
+    .dish:nth-child(1) .dish-visual::after { content: "🍗"; }
+    .dish:nth-child(2) .dish-visual::after { content: "🍗"; font-size: 3.1rem; }
+    .dish:nth-child(3) .dish-visual::after { content: "🔥"; }
+    .dish:nth-child(4) .dish-visual::after { content: "🥩"; }
+    .dish-tag { color: var(--gold); font-size: .64rem; font-weight: 900; letter-spacing: .16em; text-transform: uppercase; }
+    .dish h3 { font: 500 1.55rem/1.1 var(--serif); margin: 9px 0 10px; }
+    .dish p { color: var(--muted); font-size: .83rem; margin-bottom: 15px; }
+    .includes { color: #e0d4c8; font-size: .75rem; border-top: 1px solid var(--border); padding-top: 12px; margin-top: auto; }
+    .price-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 17px 0 14px; }
+    .price { color: var(--gold); font-size: 1.65rem; font-weight: 900; letter-spacing: -.04em; }
+    .price small { font-size: .68rem; color: var(--muted); font-weight: 600; letter-spacing: 0; }
+    .dish .btn { width: 100%; padding: 12px; font-size: .72rem; }
+    .story-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 70px; }
+    .story-visual {
+      min-height: 450px; position: relative; display: grid; place-items: center; overflow: hidden;
+      border: 1px solid var(--border); background: radial-gradient(ellipse at center, #6b2a17 0, #261712 36%, #151212 72%);
+    }
+    .story-visual::before { content: ""; position: absolute; width: 72%; aspect-ratio: 1; border-radius: 50%; border: 1px solid #e5a93c66; box-shadow: 0 0 0 20px #e5a93c0b, 0 0 0 60px #e5a93c08; }
+    .flame { font-size: clamp(7rem, 18vw, 13rem); filter: drop-shadow(0 15px 30px #d9381e66); }
+    .story-stamp { position: absolute; bottom: 24px; left: 24px; padding: 13px 16px; background: #0d0d0fe8; border: 1px solid #e5a93c77; color: var(--gold); font-size: .73rem; font-weight: 900; letter-spacing: .1em; }
+    .story-copy p { color: var(--muted); }
+    .process { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 28px 0; }
+    .process-item { border-left: 2px solid var(--fire); background: #ffffff05; padding: 13px 16px; }
+    .process-item strong { display: block; color: var(--gold); font: 500 1.8rem var(--serif); }
+    .process-item span { color: #d6c9bd; font-size: .78rem; }
+    .reviews { background: #151313; }
+    .review-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .review { padding: 27px; background: #1c1918; border: 1px solid var(--border); }
+    .stars { color: var(--gold); letter-spacing: .15em; margin-bottom: 17px; }
+    .review blockquote { margin: 0 0 22px; font: 500 1.2rem/1.45 var(--serif); color: #f0e7dd; }
+    .review cite { color: var(--muted); font-size: .75rem; font-style: normal; }
+    .review-note { color: #928579; font-size: .7rem; margin-top: 18px; }
+    .visit-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 22px; }
+    .panel { background: #181617; border: 1px solid var(--border); padding: 30px; }
+    .status {
+      display: inline-flex; align-items: center; gap: 9px; padding: 9px 12px; border-radius: 3px;
+      font-size: .76rem; font-weight: 900; margin: 8px 0 20px;
+    }
+    .status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; box-shadow: 0 0 12px currentColor; }
+    .status.open { color: var(--green); background: #64c78a16; border: 1px solid #64c78a44; }
+    .status.closed { color: var(--red); background: #ef6a6116; border: 1px solid #ef6a6144; }
+    .hours { width: 100%; border-collapse: collapse; font-size: .82rem; }
+    .hours td { padding: 10px 0; border-bottom: 1px solid var(--border); color: var(--muted); }
+    .hours td:last-child { text-align: right; color: var(--cream); font-weight: 700; }
+    .hours tr.today td { color: var(--gold); }
+    .hours tr.today td:first-child::before { content: "• "; }
+    .map-card { min-height: 100%; display: flex; flex-direction: column; }
+    .map-art {
+      flex: 1; min-height: 240px; position: relative; overflow: hidden; margin: -30px -30px 25px;
+      background-color: #24211e;
+      background-image: linear-gradient(30deg, transparent 46%, #514940 47%, #514940 51%, transparent 52%),
+        linear-gradient(120deg, transparent 44%, #514940 45%, #514940 49%, transparent 50%),
+        linear-gradient(90deg, transparent 47%, #403a34 48%, #403a34 52%, transparent 53%),
+        repeating-linear-gradient(0deg, transparent 0 38px, #ffffff08 39px 40px),
+        repeating-linear-gradient(90deg, transparent 0 42px, #ffffff08 43px 44px);
+    }
+    .map-road { position: absolute; width: 130%; height: 34px; background: #827467; border: 4px solid #b8a995; transform: rotate(-17deg); top: 48%; left: -15%; box-shadow: 0 0 0 1px #15110f; }
+    .map-road::after { content: ""; position: absolute; top: 11px; width: 100%; border-top: 2px dashed #f2dfbb; }
+    .map-pin { position: absolute; left: 51%; top: 35%; transform: translate(-50%, -50%); color: var(--gold); font-size: 2.6rem; filter: drop-shadow(0 5px 7px #000); }
+    .map-label { position: absolute; left: 53%; top: 19%; padding: 7px 10px; background: #0d0d0f; border: 1px solid #e5a93c88; font-size: .68rem; font-weight: 800; }
+    .address { font: 500 1.55rem/1.2 var(--serif); margin: 8px 0 18px; }
+    .footer { border-top: 1px solid var(--border); padding: 30px 0; color: #918579; font-size: .74rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    .whatsapp-float {
+      position: fixed; z-index: 20; right: 22px; bottom: 22px; width: 62px; height: 62px; border-radius: 50%;
+      display: grid; place-items: center; background: #20bd68; color: white; font-size: 1.8rem;
+      box-shadow: 0 8px 30px #0009; animation: pulse 2.4s infinite; transition: transform .2s;
+    }
+    .whatsapp-float:hover { transform: scale(1.08); }
+    @keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 #20bd6860, 0 8px 30px #0009; } 55% { box-shadow: 0 0 0 13px #20bd6800, 0 8px 30px #0009; } }
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } .reveal { opacity: 1; transform: none; } }
+    @media (max-width: 900px) {
+      .menu-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero-art { right: -17%; opacity: .55; width: 68vw; }
+      .story-grid { gap: 35px; }
+    }
+    @media (max-width: 680px) {
+      .wrap { width: min(100% - 32px, var(--max)); }
+      .nav { min-height: 70px; }
+      .nav-links { display: none; }
+      .nav-cta { padding: 11px 13px; font-size: .7rem; }
+      .brand { font-size: .84rem; }
+      .brand-mark { width: 38px; height: 38px; }
+      .hero { min-height: 740px; padding: 130px 0 75px; }
+      .hero-art { width: 90vw; right: -34%; top: 36%; opacity: .28; }
+      .hero::after { width: 95vw; right: -45%; top: 32%; }
+      h1 { font-size: clamp(3rem, 15vw, 4.7rem); }
+      section { padding: 76px 0; }
+      .menu-grid { grid-template-columns: 1fr; }
+      .dish { min-height: 0; }
+      .dish-visual { height: 115px; }
+      .story-grid, .visit-grid { grid-template-columns: 1fr; }
+      .story-visual { min-height: 310px; }
+      .review-grid { grid-template-columns: 1fr; }
+      .process { gap: 8px; }
+      .panel { padding: 23px; }
+      .map-art { margin: -23px -23px 22px; }
+      .footer-inner { display: block; }
+      .footer-inner span { display: block; margin: 5px 0; }
+      .whatsapp-float { width: 56px; height: 56px; right: 16px; bottom: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <script>
+    /* =========================================================
+       DATOS EDITABLES DEL NEGOCIO — cambia estos valores rápido
+       ========================================================= */
+    const BUSINESS = {
+      name: "Tito Brasa - Pollos y Parrillas",
+      category: "Pollería artesanal y parrillas",
+      value: "El verdadero sabor a leña y brasa. Nuestros pollos pasan por 12 horas en salmuera y 24 horas en aderezo secreto para lograr una piel crocante y carne jugosa por dentro.",
+      address: "Av. San Carlos 2197, Huancayo",
+      whatsapp: "51942454628", // Código de país + número, sin + ni espacios
+      openingTime: "12:30",
+      closingTime: "22:00",
+      daysOpen: [0, 1, 2, 3, 4, 5, 6], // 0 = domingo
+      currency: "S/",
+      menu: [
+        { id: "quarter", name: "1/4 de Pollo a la Brasa", description: "Nuestro clásico: piel dorada y crocante, interior tierno y jugoso, con ese aroma inconfundible a leña.", includes: "Incluye papas fritas + ensalada + cremas.", price: 25, tag: "El favorito" },
+        { id: "half", name: "1/2 Pollo Familiar", description: "Para compartir sin apuro. Dos generosas porciones de nuestro pollo macerado por 24 horas.", includes: "Incluye papas fritas familiares + ensalada + cremas.", price: 49, tag: "Para compartir" },
+        { id: "whole", name: "Pollo Entero + Chaufa", description: "La mesa se llena de sabor: pollo entero a la brasa acompañado de chaufa para disfrutar en familia.", includes: "Incluye pollo entero + chaufa + cremas.", price: 79, tag: "Combo familiar" },
+        { id: "grill", name: "Parrilla Personal Tito", description: "Una selección parrillera con sabor ahumado, marcada al fuego y servida recién salida de la brasa.", includes: "Incluye selección de carnes + papas + ensalada.", price: 32, tag: "Toque parrillero" }
+      ]
+    };
+  </script>
+
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="#inicio" aria-label="Tito Brasa, inicio">
+        <span class="brand-mark">TB</span>
+        <span>TITO BRASA<small>POLLOS & PARRILLAS</small></span>
+      </a>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#carta">La carta</a><a href="#secreto">Nuestro secreto</a><a href="#visitanos">Visítanos</a>
+      </nav>
+      <a class="nav-cta" id="navOrder" href="#" target="_blank" rel="noopener">Pedir por WhatsApp <span>↗</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-art" aria-hidden="true"><div class="ember-ring"></div><div class="plate"><div class="plate-inner"></div></div></div>
+      <div class="wrap">
+        <div class="hero-copy reveal">
+          <span class="eyebrow">Pollería artesanal · Huancayo</span>
+          <h1>El secreto de <em>24 horas</em> de aderezo a la brasa.</h1>
+          <p id="heroValue">El verdadero sabor a leña y brasa: piel crocante por fuera, carne jugosa por dentro y una receta preparada sin apuros.</p>
+          <div class="proof-pill">12h Salmuera <span>•</span> 24h Aderezo</div>
+          <div class="hero-actions">
+            <a class="btn btn-primary" id="heroOrder" href="#" target="_blank" rel="noopener">Pedir mi combo por WhatsApp <span>↗</span></a>
+            <a class="btn btn-outline" href="#carta">Explorar la carta</a>
+          </div>
+          <div class="service-note">
+            <span><b>●</b> Atención en salón</span><span><b>●</b> Recojo en local</span><span><b>●</b> Delivery por WhatsApp</span>
+          </div>
+          <div class="scroll-cue">Una buena brasa se reconoce</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="menu-section" id="carta">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">Hecho para abrir el apetito</span>
+          <h2>La carta de la casa.</h2>
+          <p>Elige tu antojo. Cada botón prepara un mensaje de WhatsApp con el plato exacto para que hagas tu pedido fácilmente.</p>
+        </div>
+        <div class="menu-grid" id="menuGrid"></div>
+      </div>
+    </section>
+
+    <section id="secreto">
+      <div class="wrap story-grid">
+        <div class="story-visual reveal" aria-label="Ilustración de fuego y brasa">
+          <div class="flame" aria-hidden="true">🔥</div>
+          <div class="story-stamp">FUEGO REAL · SABOR HONESTO</div>
+        </div>
+        <div class="story-copy reveal">
+          <span class="eyebrow">La diferencia está en el tiempo</span>
+          <h2>No es solo pollo.<br><em>Es nuestra manera.</em></h2>
+          <p id="storyValue"></p>
+          <div class="process">
+            <div class="process-item"><strong>12 horas</strong><span>En salmuera para cuidar la jugosidad.</span></div>
+            <div class="process-item"><strong>24 horas</strong><span>En nuestro aderezo secreto para lograr sabor profundo.</span></div>
+          </div>
+          <a class="btn btn-primary" id="storyOrder" href="#" target="_blank" rel="noopener">Quiero probarlo <span>↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="reviews">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">La voz de nuestros clientes</span>
+          <h2>El sabor habla por sí solo.</h2>
+          <p>Una buena experiencia se disfruta y se recomienda.</p>
+        </div>
+        <div class="review-grid">
+          <article class="review reveal"><div class="stars" aria-label="5 de 5 estrellas">★★★★★</div><blockquote>“El pollo estaba bien jugoso y se siente ese saborcito a brasa. ¡Volveremos!”</blockquote><cite>— Cliente de Huancayo</cite></article>
+          <article class="review reveal"><div class="stars" aria-label="5 de 5 estrellas">★★★★★</div><blockquote>“Las papas llegaron crocantes y las cremas estuvieron buenísimas. Buenazo el combo.”</blockquote><cite>— Cliente de Huancayo</cite></article>
+          <article class="review reveal"><div class="stars" aria-label="5 de 5 estrellas">★★★★★</div><blockquote>“Pedimos por WhatsApp y llegó rápido, calentito y muy bien servido.”</blockquote><cite>— Cliente de Huancayo</cite></article>
+        </div>
+        <p class="review-note">Nota de edición: testimonios de muestra para la maqueta. Sustituir por reseñas reales y autorizadas antes de publicar.</p>
+      </div>
+    </section>
+
+    <section id="visitanos">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">Estamos listos para recibirte</span>
+          <h2>Tu próxima parada: Tito Brasa.</h2>
+        </div>
+        <div class="visit-grid">
+          <div class="panel reveal">
+            <h3 class="serif" style="font-size:1.8rem;margin-bottom:5px">Horario de atención</h3>
+            <div id="openStatus" class="status closed" role="status" aria-live="polite">Comprobando horario…</div>
+            <table class="hours" aria-label="Horario de atención">
+              <tbody id="hoursBody">
+                <tr data-day="1"><td>Lunes</td><td>12:30 – 22:00</td></tr>
+                <tr data-day="2"><td>Martes</td><td>12:30 – 22:00</td></tr>
+                <tr data-day="3"><td>Miércoles</td><td>12:30 – 22:00</td></tr>
+                <tr data-day="4"><td>Jueves</td><td>12:30 – 22:00</td></tr>
+                <tr data-day="5"><td>Viernes</td><td>12:30 – 22:00</td></tr>
+                <tr data-day="6"><td>Sábado</td><td>12:30 – 22:00</td></tr>
+                <tr data-day="0"><td>Domingo</td><td>12:30 – 22:00</td></tr>
+              </tbody>
+            </table>
+            <p class="muted" style="font-size:.72rem;margin:16px 0 0">El estado se actualiza según la hora local de tu dispositivo.</p>
+          </div>
+          <div class="panel map-card reveal">
+            <div class="map-art" aria-label="Ilustración decorativa de calles y ubicación">
+              <div class="map-road"></div><div class="map-pin">📍</div><div class="map-label">TITO BRASA</div>
+            </div>
+            <span class="eyebrow">Encuéntranos en Huancayo</span>
+            <div class="address" id="addressText">Av. San Carlos 2197, Huancayo</div>
+            <p class="muted">Ven a disfrutar en nuestro salón o pasa a recoger tu pedido. ¡Te esperamos!</p>
+            <a class="btn btn-outline" id="mapsLink" href="#" target="_blank" rel="noopener">Cómo llegar con Google Maps ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span><strong style="color:#e5a93c">TITO BRASA</strong> · Pollos y Parrillas</span>
+      <span>Av. San Carlos 2197, Huancayo</span>
+      <span>© <span id="year"></span> Tito Brasa. Sabor hecho a la brasa.</span>
+    </div>
+  </footer>
+
+  <a class="whatsapp-float" id="floatWhatsApp" href="#" target="_blank" rel="noopener" aria-label="Pedir por WhatsApp">☏</a>
+
+  <script>
+    // Genera enlaces y textos usando los datos configurables del inicio.
+    const wa = (message) => `https://wa.me/${BUSINESS.whatsapp}?text=${encodeURIComponent(message)}`;
+    const generalMessage = `¡Hola, ${BUSINESS.name}! Quiero hacer un pedido. ¿Me comparten las opciones disponibles?`;
+    const menuGrid = document.getElementById("menuGrid");
+
+    document.getElementById("heroValue").textContent = BUSINESS.value;
+    document.getElementById("storyValue").textContent = BUSINESS.value;
+    document.getElementById("addressText").textContent = BUSINESS.address;
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    ["navOrder", "heroOrder", "storyOrder", "floatWhatsApp"].forEach(id => {
+      document.getElementById(id).href = wa(generalMessage);
+    });
+
+    menuGrid.innerHTML = BUSINESS.menu.map((dish, index) => `
+      <article class="dish reveal">
+        <div class="dish-visual" aria-hidden="true"></div>
+        <span class="dish-tag">${dish.tag}</span>
+        <h3>${dish.name}</h3>
+        <p>${dish.description}</p>
+        <div class="includes">${dish.includes}</div>
+        <div class="price-row"><span class="price">${BUSINESS.currency} ${Number(dish.price).toFixed(2)} <small>/ combo</small></span></div>
+        <a class="btn btn-primary" href="${wa(`¡Hola, ${BUSINESS.name}! Quiero pedir: ${dish.name}. ¿Me confirman disponibilidad y delivery?`)}" target="_blank" rel="noopener">Pedir este combo ↗</a>
+      </article>
+    `).join("");
+
+    const mapsQuery = encodeURIComponent(`${BUSINESS.address}, Perú`);
+    document.getElementById("mapsLink").href = `https://www.google.com/maps/search/?api=1&query=${mapsQuery}`;
+
+    // Horario: todos los días de 12:30 a 22:00, según hora local del dispositivo.
+    function updateBusinessStatus() {
+      const now = new Date();
+      const day = now.getDay();
+      const minutes = now.getHours() * 60 + now.getMinutes();
+      const [openH, openM] = BUSINESS.openingTime.split(":").map(Number);
+      const [closeH, closeM] = BUSINESS.closingTime.split(":").map(Number);
+      const openAt = openH * 60 + openM;
+      const closeAt = closeH * 60 + closeM;
+      const isOpen = BUSINESS.daysOpen.includes(day) && minutes >= openAt && minutes < closeAt;
+      const status = document.getElementById("openStatus");
+      status.classList.toggle("open", isOpen);
+      status.classList.toggle("closed", !isOpen);
+      status.textContent = isOpen ? "Abierto ahora · Listos para tu pedido" : "Cerrado ahora · Abrimos a las " + BUSINESS.openingTime;
+      document.querySelectorAll("#hoursBody tr").forEach(row => {
+        row.classList.toggle("today", Number(row.dataset.day) === day);
+      });
+    }
+    updateBusinessStatus();
+    setInterval(updateBusinessStatus, 30000);
+
+    // Aparición progresiva al entrar en pantalla; fallback para navegadores antiguos.
+    const revealItems = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      revealItems.forEach(item => observer.observe(item));
+    } else {
+      revealItems.forEach(item => item.classList.add("visible"));
+    }
+  </script>
+</body>
+</html>
